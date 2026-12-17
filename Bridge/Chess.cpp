@@ -9,6 +9,8 @@
 namespace {
 using namespace Stockfish;
 using std::string;
+std::mutex engineLock;
+std::unique_ptr<Engine> engine;
 
 void initialize() {
     static std::once_flag flag;
@@ -115,9 +117,7 @@ const char* chess_position(const char* moves) {
 
 const char* chess_search(const char* network, const char* moves, int skill, int depth, int milliseconds) {
     initialize();
-    static std::mutex lock;
-    std::lock_guard<std::mutex> guard(lock);
-    static std::unique_ptr<Engine> engine;
+    std::lock_guard<std::mutex> guard(engineLock);
     // Stockfish looks for its default NNUE file next to the given executable path.
     if (!engine) {
         if (!std::filesystem::is_regular_file(network)) return nullptr;
@@ -150,4 +150,9 @@ const char* chess_search(const char* network, const char* moves, int skill, int 
     thread_local string result;
     result = best;
     return result.c_str();
+}
+
+void chess_release() {
+    std::lock_guard<std::mutex> guard(engineLock);
+    engine.reset();
 }

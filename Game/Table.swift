@@ -7,6 +7,7 @@ private enum Panel: String, Identifiable {
 
 struct TableView: View {
     @Bindable var game: Match
+    var back: () -> Void = {}
     @Environment(\.scenePhase) private var phase
     @State private var panel: Panel?
 
@@ -33,7 +34,7 @@ struct TableView: View {
             Group {
                 switch item {
                 case .newGame: Setup(game: game)
-                case .settings: Preferences()
+                case .settings: Preferences(variant: game.variant)
                 case .history: Scoresheet(game: game)
                 }
             }
@@ -43,7 +44,7 @@ struct TableView: View {
             .presentationDragIndicator(.visible)
             .presentationBackground(Color.paper)
         }
-        .alert("无法启动 Stockfish", isPresented: $game.engineError) {
+        .alert("无法启动 " + game.variant.engine, isPresented: $game.engineError) {
             Button("重试") { game.retry() }
             Button("新对局") { panel = .newGame }
         } message: {
@@ -59,21 +60,21 @@ struct TableView: View {
     private func vertical(_ w: CGFloat, _ h: CGFloat) -> some View {
         let compact = h < 680
         let margin: CGFloat = w >= 620 ? 34 : (w < 380 ? 12 : 16)
-        let side = max(100, min(w-2*margin, h - (compact ? (h > 545 ? 250 : 206) : (w >= 620 ? 342 : 322)), 815))
+        let side = max(100, min((w-2*margin)/game.variant.aspect, h - (compact ? (h > 545 ? 250 : 206) : (w >= 620 ? 342 : 322)), 815))
         let playerHeight: CGFloat = compact ? 42 : (w >= 620 ? 64 : 54)
         let gap: CGFloat = compact ? 5 : 12
         return VStack(spacing: 0) {
             header(small: compact)
             Spacer(minLength: 4)
             VStack(spacing: gap) {
-                player(game.flipped ? .white : .black, height: playerHeight)
+                player(game.bottom.opposite, height: playerHeight)
                 board(side)
-                player(game.flipped ? .black : .white, height: playerHeight)
+                player(game.bottom, height: playerHeight)
             }
             Spacer(minLength: 5)
             controls(compact: compact, record: h > 545)
         }
-        .frame(width: min(w-2*margin, max(side, min(360, w-2*margin))))
+        .frame(width: min(w-2*margin, max(side * game.variant.aspect, min(360, w-2*margin))))
         .padding(.vertical, compact ? 6 : 14)
     }
 
@@ -86,24 +87,31 @@ struct TableView: View {
             VStack(spacing: compact ? 5 : 14) {
                 header(small: compact)
                 Spacer(minLength: 0)
-                player(game.flipped ? .white : .black, height: compact ? 40 : 58)
+                player(game.bottom.opposite, height: compact ? 40 : 58)
                 if !compact {
                     Button { panel = .history } label: {
                         RecentMoves(position: game.position)
                     }.buttonStyle(.plain)
                 } else { Divider() }
-                player(game.flipped ? .black : .white, height: compact ? 40 : 58)
+                player(game.bottom, height: compact ? 40 : 58)
                 Spacer(minLength: 0)
                 controls(compact: compact, record: compact && h > 325)
             }
-            .frame(width: min(410, w-side-gap*3), height: side)
+            .frame(width: min(410, w-side*game.variant.aspect-gap*3), height: side)
         }
     }
 
     private func header(small: Bool) -> some View {
         HStack(spacing: small ? 6 : 10) {
-            Emblem().foregroundStyle(Color.pine).frame(width: small ? 30 : 39)
-            Text("国际象棋")
+            Button {
+                game.leave()
+                back()
+            } label: {
+                Image(systemName: "chevron.backward").font(.system(size: 17, weight: .bold))
+                    .frame(width: small ? 34 : 40, height: small ? 34 : 40)
+                    .background(Color.card, in: Circle()).overlay(Circle().stroke(Color.line))
+            }.accessibilityLabel("返回首页")
+            Text(game.variant.title)
                 .font(.system(size: small ? 21 : 26, weight: .heavy, design: .serif))
                 .tracking(0.8).lineLimit(1).minimumScaleFactor(0.78)
             Spacer(minLength: 0)
@@ -128,8 +136,8 @@ struct TableView: View {
     }
 
     private func board(_ side: CGFloat) -> some View {
-        Board(position: game.position, flipped: game.flipped, game: game)
-            .frame(width: side, height: side)
+        GameBoard(position: game.position, flipped: game.flipped, game: game)
+            .frame(width: side * game.variant.aspect, height: side)
     }
 
     private func player(_ side: Side, height: CGFloat) -> some View {
@@ -153,19 +161,23 @@ struct TableView: View {
                     }
                 }
                 HStack(spacing: 5) {
-                    Circle().fill(side == .white ? Color.card : .ink)
+                    Circle().fill(side == .white ? (game.variant == .xiangqi ? Color.red : .card) : .ink)
                         .overlay(Circle().stroke(Color.ink.opacity(0.45), lineWidth: 0.8))
                         .frame(width: 10, height: 10)
-                    Text(side.rawValue)
+                    Text(game.variant.name(side))
                     if active {
                         Text("·")
-                        Text(game.canFinish ? "可一步将死" : position.status == .check ? "被将军" : bot ? "思考中…" : game.options.solo ? "轮到你了" : "走棋中")
+                        Text(game.canFinish ? (game.variant == .gomoku ? "可连五获胜" : "可一步将死") : position.status == .check ? "被将军" : bot ? "思考中…" : game.options.solo ? "轮到你了" : "走棋中")
                             .foregroundStyle(position.status == .check ? Color.red : .pine)
                     }
                     if !taken.isEmpty {
                         HStack(spacing: -5) {
                             ForEach(Array(taken.enumerated()), id: \.offset) { _, c in
-                                Piece(c).frame(width: 16, height: 16)
+                                if game.variant == .xiangqi {
+                                    Disc(piece: c).frame(width: 16, height: 16)
+                                } else {
+                                    Piece(c).frame(width: 16, height: 16)
+                                }
                             }
                         }.frame(maxWidth: .infinity, alignment: .leading).clipped()
                     }
@@ -194,14 +206,14 @@ struct TableView: View {
                         Image(systemName: "list.number").foregroundStyle(Color.muted)
                         if game.position.status.ended {
                             Text(game.position.result + " · " + game.position.status.reason)
-                        } else if let move = game.hint {
-                            Text("建议走法  " + Move.square(move.from) + " → " + Move.square(move.to))
+                        } else if game.hint != nil {
+                            Text(game.suggestion)
                         } else if game.line.isEmpty {
                             Text(game.options.solo ? "人机对弈" : "双人对弈")
-                            Text("·  白方先行").foregroundStyle(Color.muted)
+                            Text("·  " + (game.variant == .gomoku ? "黑方先行，可按住选点" : game.variant.opening)).foregroundStyle(Color.muted)
                         } else {
                             let san = game.position.san
-                            ForEach(max(0, san.count-4)..<san.count, id: \.self) { i in
+                            ForEach(max(0, san.count-(game.variant == .xiangqi ? 2 : 4))..<san.count, id: \.self) { i in
                                 if i.isMultiple(of: 2) {
                                     Text("\(i/2 + 1).").foregroundStyle(Color.muted)
                                 }
@@ -253,7 +265,7 @@ struct TableView: View {
                 .onTapGesture { game.clearSelection(); game.resultVisible = false }
             VStack(spacing: 17) {
                 if game.resultVisible {
-                    Image(systemName: game.position.status == .mate ? "trophy.fill" : "equal.circle.fill")
+                    Image(systemName: game.position.winner != nil ? "trophy.fill" : "equal.circle.fill")
                         .font(.system(size: 42)).foregroundStyle(Color.amber)
                     Text(game.position.result).font(.title.bold())
                     Text(game.position.status.reason).foregroundStyle(Color.muted)

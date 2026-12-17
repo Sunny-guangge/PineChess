@@ -32,6 +32,12 @@ import AppKit
         let suite = "preview." + UUID().uuidString
         let store = UserDefaults(suiteName: suite)!
         defer { store.removePersistentDomain(forName: suite) }
+        let home = Lobby(storage: store)
+        try render(home, 393, 759, "Previews/Home.png", scale: 2)
+        try render(home, 320, 548, ".build/mini-home.png")
+        try render(home, 748, 340, ".build/land-home.png")
+        try render(home, 820, 1128, ".build/pad-home.png")
+        try render(home, 1133, 768, "Previews/Landscape.png")
         let match = Match(storage: store)
         let root = TableView(game: match)
         try render(root, 393, 759, "Previews/iPhone.png", scale: 2)
@@ -50,5 +56,26 @@ import AppKit
         try render(root, 820, 1128, "Previews/iPad.png")
         try render(root, 1133, 768, "Previews/iPad-Landscape.png")
         try render(root, 393, 759, ".build/moves.png")
+        let red = Match(variant:.xiangqi, storage:store)
+        let xiangqi = TableView(game:red)
+        try render(xiangqi,393,759,".build/red.png")
+        try render(xiangqi,320,548,".build/red-mini.png")
+        red.new(Options(solo:false))
+        for text in ["h2e2","h9g7","h0g2","i9h9"] {
+            let m = Move(text,variant:.xiangqi)
+            red.move(from:m.from,to:m.to)
+        }
+        red.tap(8)
+        try render(xiangqi,393,759,"Previews/Xiangqi.png",scale:2)
+        try render(xiangqi,1133,768,".build/red-pad.png")
+        try panel(Scoresheet(game:red),height:730,file:".build/red-history.png")
+        let black = Match(variant:.gomoku,storage:store)
+        try panel(Setup(game:black),height:665,file:".build/gomoku-setup.png")
+        black.new(Options(solo:false))
+        for text in ["h8","i8","g7","g9","i9","j10","i7","i6","g8","f8","h7","f7","j7","k7","f6","e5"] {
+            black.tap(Gomoku.index(text)!)
+        }
+        try render(TableView(game:black),393,759,"Previews/Gomoku.png",scale:2)
+        try render(Lobby(storage: store),393,759,".build/progress.png")
     }
 }

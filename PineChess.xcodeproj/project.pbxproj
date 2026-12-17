@@ -5,6 +5,164 @@
 	};
 	objectVersion = 56;
 	objects = {
+		827218E896D045170F1AE51E = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/attacks.cpp"; name = "attacks.cpp"; sourceTree = "<group>"; };
+		3DB7179123EE12B7A8F0A9C3 = { isa = PBXBuildFile; fileRef = 827218E896D045170F1AE51E; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		3839CA7B4C791F41A1C5FEAC = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/benchmark.cpp"; name = "benchmark.cpp"; sourceTree = "<group>"; };
+		50353F49DD1A2C2143FFF6AD = { isa = PBXBuildFile; fileRef = 3839CA7B4C791F41A1C5FEAC; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		6CBF58C96ABF39EA6FE3697C = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/bitboard.cpp"; name = "bitboard.cpp"; sourceTree = "<group>"; };
+		7C4B7AF140FDC616C11A12DF = { isa = PBXBuildFile; fileRef = 6CBF58C96ABF39EA6FE3697C; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		3E45DD5E8943D114CD1EC2EF = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/engine.cpp"; name = "engine.cpp"; sourceTree = "<group>"; };
+		E2F39A3DA5EFFE1005219AC2 = { isa = PBXBuildFile; fileRef = 3E45DD5E8943D114CD1EC2EF; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F29E3F62A1A67504B34E696B = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/evaluate.cpp"; name = "evaluate.cpp"; sourceTree = "<group>"; };
+		83CEA253F8184E20A2124C24 = { isa = PBXBuildFile; fileRef = F29E3F62A1A67504B34E696B; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		A69BA9A7258290BAA3AB8AF8 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/memory.cpp"; name = "memory.cpp"; sourceTree = "<group>"; };
+		37B6B5952BF6CD209B237472 = { isa = PBXBuildFile; fileRef = A69BA9A7258290BAA3AB8AF8; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		364F1ACA8702DB6C52185D15 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/misc.cpp"; name = "misc.cpp"; sourceTree = "<group>"; };
+		22D84E19C931AB9E34BC27FA = { isa = PBXBuildFile; fileRef = 364F1ACA8702DB6C52185D15; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F02BFF20AF3ECB05E2464638 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/movegen.cpp"; name = "movegen.cpp"; sourceTree = "<group>"; };
+		839CE88C2E6AAC662C5E595D = { isa = PBXBuildFile; fileRef = F02BFF20AF3ECB05E2464638; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		E9F871100385FA67AC6D3997 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/movepick.cpp"; name = "movepick.cpp"; sourceTree = "<group>"; };
+		0888B2D18ED01BED85C7DA45 = { isa = PBXBuildFile; fileRef = E9F871100385FA67AC6D3997; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F04C6ADC6AFF7987F8B58526 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/position.cpp"; name = "position.cpp"; sourceTree = "<group>"; };
+		5EFDDC98ABCF3877AD1BFDD0 = { isa = PBXBuildFile; fileRef = F04C6ADC6AFF7987F8B58526; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		E7A74165A9EBDF2BE5E57B7D = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/score.cpp"; name = "score.cpp"; sourceTree = "<group>"; };
+		0FE44889D5A31FB47051E4CC = { isa = PBXBuildFile; fileRef = E7A74165A9EBDF2BE5E57B7D; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		FEB37EAC0B1E81A3401B4205 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/search.cpp"; name = "search.cpp"; sourceTree = "<group>"; };
+		98DB3B767ABC985E998ECCCD = { isa = PBXBuildFile; fileRef = FEB37EAC0B1E81A3401B4205; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		D71D3F1B563DC325322200C5 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/thread.cpp"; name = "thread.cpp"; sourceTree = "<group>"; };
+		B0DBBC26F187B820B760EC01 = { isa = PBXBuildFile; fileRef = D71D3F1B563DC325322200C5; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		449CCE01845B48F232DB999E = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/timeman.cpp"; name = "timeman.cpp"; sourceTree = "<group>"; };
+		83B8E93B875074F2D509C514 = { isa = PBXBuildFile; fileRef = 449CCE01845B48F232DB999E; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F85A38F398911CC0E5B761A3 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/tt.cpp"; name = "tt.cpp"; sourceTree = "<group>"; };
+		815211EDBCE00C847A8852E1 = { isa = PBXBuildFile; fileRef = F85A38F398911CC0E5B761A3; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		62E666FF4DB3C8E88E6246FA = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/tune.cpp"; name = "tune.cpp"; sourceTree = "<group>"; };
+		DAF4FE1B38A4C0D6AD9F74B0 = { isa = PBXBuildFile; fileRef = 62E666FF4DB3C8E88E6246FA; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		58F9F556CECF2491C909C709 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/uci.cpp"; name = "uci.cpp"; sourceTree = "<group>"; };
+		44254A7CE4BEDC30688A9331 = { isa = PBXBuildFile; fileRef = 58F9F556CECF2491C909C709; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		1996DB6DC90AA7B95944A240 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/ucioption.cpp"; name = "ucioption.cpp"; sourceTree = "<group>"; };
+		3F1417A670DBB6349345253B = { isa = PBXBuildFile; fileRef = 1996DB6DC90AA7B95944A240; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		31962E5F43E2B5F4E17A6F76 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/nnue/network.cpp"; name = "network.cpp"; sourceTree = "<group>"; };
+		D188872A2E5B9C5BB2B27EAD = { isa = PBXBuildFile; fileRef = 31962E5F43E2B5F4E17A6F76; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		E2CFE7577E361FE8ADF4D0EF = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/nnue/nnue_accumulator.cpp"; name = "nnue_accumulator.cpp"; sourceTree = "<group>"; };
+		971A536A591CBC10E58D2637 = { isa = PBXBuildFile; fileRef = E2CFE7577E361FE8ADF4D0EF; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		6E2FF46557192DBC9F219A28 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/nnue/nnue_misc.cpp"; name = "nnue_misc.cpp"; sourceTree = "<group>"; };
+		F905A4079C8C62E211AD1238 = { isa = PBXBuildFile; fileRef = 6E2FF46557192DBC9F219A28; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		4F857AB4501571349DA9C76D = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/nnue/features/full_threats.cpp"; name = "full_threats.cpp"; sourceTree = "<group>"; };
+		0BC3F3E34F099DC44B236FD9 = { isa = PBXBuildFile; fileRef = 4F857AB4501571349DA9C76D; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		2E8748B29E0E159312221CF8 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/nnue/features/half_ka_v2_hm.cpp"; name = "half_ka_v2_hm.cpp"; sourceTree = "<group>"; };
+		60C21154960678B57432F57F = { isa = PBXBuildFile; fileRef = 2E8748B29E0E159312221CF8; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		5C5B108073D00B0B49ED6B19 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/debug.cpp"; name = "debug.cpp"; sourceTree = "<group>"; };
+		5B7795DE0A4E777F5C87DE10 = { isa = PBXBuildFile; fileRef = 5C5B108073D00B0B49ED6B19; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		0D521D8373240CE80822BB48 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/entropy_common.cpp"; name = "entropy_common.cpp"; sourceTree = "<group>"; };
+		A4B011CE4ACF321A1A178A9C = { isa = PBXBuildFile; fileRef = 0D521D8373240CE80822BB48; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		0729322A1B704406B25B0E02 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/error_private.cpp"; name = "error_private.cpp"; sourceTree = "<group>"; };
+		20235283B467FF0168C06F6F = { isa = PBXBuildFile; fileRef = 0729322A1B704406B25B0E02; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		B571AA6B1FF2995BD9A4EA7F = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/fse_decompress.cpp"; name = "fse_decompress.cpp"; sourceTree = "<group>"; };
+		EC2B03D7F15C679F9D069F2A = { isa = PBXBuildFile; fileRef = B571AA6B1FF2995BD9A4EA7F; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		67298C66F91E1B43EEB9871A = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/pool.cpp"; name = "pool.cpp"; sourceTree = "<group>"; };
+		276FA53151F40B6BDA0AB2C9 = { isa = PBXBuildFile; fileRef = 67298C66F91E1B43EEB9871A; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		AA37AC8D71EEB923F9B83A22 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/threading.cpp"; name = "threading.cpp"; sourceTree = "<group>"; };
+		87B501B6B7F1E771C90F3442 = { isa = PBXBuildFile; fileRef = AA37AC8D71EEB923F9B83A22; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		90E48496133998F7AA0FDA07 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/xxhash.cpp"; name = "xxhash.cpp"; sourceTree = "<group>"; };
+		6F43E81D4D54C824C5ECA4CF = { isa = PBXBuildFile; fileRef = 90E48496133998F7AA0FDA07; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F8160269C6521904B26B9B4B = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/common/zstd_common.cpp"; name = "zstd_common.cpp"; sourceTree = "<group>"; };
+		8E72918A9E75DE85CE1CA975 = { isa = PBXBuildFile; fileRef = F8160269C6521904B26B9B4B; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		8882CE7DEBDF15269D21A331 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/decompress/huf_decompress.cpp"; name = "huf_decompress.cpp"; sourceTree = "<group>"; };
+		FC1164BD03D5EBB630235222 = { isa = PBXBuildFile; fileRef = 8882CE7DEBDF15269D21A331; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		AF7374E9FE3D0B2BCAC26A27 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/decompress/zstd_ddict.cpp"; name = "zstd_ddict.cpp"; sourceTree = "<group>"; };
+		F76B020834CC55159B949F9F = { isa = PBXBuildFile; fileRef = AF7374E9FE3D0B2BCAC26A27; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		F6B159E63E1AE0D1CDC71EAD = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/decompress/zstd_decompress.cpp"; name = "zstd_decompress.cpp"; sourceTree = "<group>"; };
+		37D6564A2E2F6C460482E228 = { isa = PBXBuildFile; fileRef = F6B159E63E1AE0D1CDC71EAD; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		C3E0C9FFF9D0E26BEBCFC467 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Pikafish/src/external/decompress/zstd_decompress_block.cpp"; name = "zstd_decompress_block.cpp"; sourceTree = "<group>"; };
+		1CBC1F34364761134BDA7389 = { isa = PBXBuildFile; fileRef = C3E0C9FFF9D0E26BEBCFC467; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		269A8D13A0792AF94BEB299B = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/core/hash.cpp"; name = "hash.cpp"; sourceTree = "<group>"; };
+		A6EAB9AEA8E768EBC338FF20 = { isa = PBXBuildFile; fileRef = 269A8D13A0792AF94BEB299B; };
+		4CB2C132D3FA0DE687779EE8 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/core/iohelper.cpp"; name = "iohelper.cpp"; sourceTree = "<group>"; };
+		3DFD092CEEA9CF086A01D823 = { isa = PBXBuildFile; fileRef = 4CB2C132D3FA0DE687779EE8; };
+		768F24951BA46261D56F6D04 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/core/platform.cpp"; name = "platform.cpp"; sourceTree = "<group>"; };
+		40D1347EB2E56459F14E3B1B = { isa = PBXBuildFile; fileRef = 768F24951BA46261D56F6D04; };
+		DFE0E60E8E044431CB9D6178 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/core/utils.cpp"; name = "utils.cpp"; sourceTree = "<group>"; };
+		99F258D3D1517C323D7F7D89 = { isa = PBXBuildFile; fileRef = DFE0E60E8E044431CB9D6178; };
+		3F676142C8713EA0C11068A2 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/core/version.cpp"; name = "version.cpp"; sourceTree = "<group>"; };
+		D1B412A43CDE756F5B54B7C7 = { isa = PBXBuildFile; fileRef = 3F676142C8713EA0C11068A2; };
+		BECD315A05C976DC7D660E4E = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/game/board.cpp"; name = "board.cpp"; sourceTree = "<group>"; };
+		34006D71B0B5FA6CD830C5CA = { isa = PBXBuildFile; fileRef = BECD315A05C976DC7D660E4E; };
+		D425D02586A716CF429454D0 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/game/movegen.cpp"; name = "movegen.cpp"; sourceTree = "<group>"; };
+		A0A48D4BDC48E6D5109C9FFE = { isa = PBXBuildFile; fileRef = D425D02586A716CF429454D0; };
+		6A7F0E3723575614714449FD = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/game/pattern.cpp"; name = "pattern.cpp"; sourceTree = "<group>"; };
+		0072A294D7A106C1EADC7788 = { isa = PBXBuildFile; fileRef = 6A7F0E3723575614714449FD; };
+		12DAF6011DBDA715092DC123 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/hashtable.cpp"; name = "hashtable.cpp"; sourceTree = "<group>"; };
+		F2EA78A8FEC8E567A7ACE5D3 = { isa = PBXBuildFile; fileRef = 12DAF6011DBDA715092DC123; };
+		84BA8463E13D27E7B70E05DA = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/movepick.cpp"; name = "movepick.cpp"; sourceTree = "<group>"; };
+		DDFB857F411C2041356A9930 = { isa = PBXBuildFile; fileRef = 84BA8463E13D27E7B70E05DA; };
+		63BF79D7CD93E727909BF9B7 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/opening.cpp"; name = "opening.cpp"; sourceTree = "<group>"; };
+		42BEE54719F140E4F5BA408F = { isa = PBXBuildFile; fileRef = 63BF79D7CD93E727909BF9B7; };
+		600C564219CE1823570D8BCB = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/searchcommon.cpp"; name = "searchcommon.cpp"; sourceTree = "<group>"; };
+		52F4698DEFB6C692EB86E0E1 = { isa = PBXBuildFile; fileRef = 600C564219CE1823570D8BCB; };
+		A2AABCCE0B95B7F564FEDC33 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/searchoutput.cpp"; name = "searchoutput.cpp"; sourceTree = "<group>"; };
+		E32545E067EB520033A5CB7E = { isa = PBXBuildFile; fileRef = A2AABCCE0B95B7F564FEDC33; };
+		6ECF8B7B6EBEFD289B7F6678 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/searchthread.cpp"; name = "searchthread.cpp"; sourceTree = "<group>"; };
+		D27B2D259E4F9BCB62129271 = { isa = PBXBuildFile; fileRef = 6ECF8B7B6EBEFD289B7F6678; };
+		7C906F0DF8FFD433DE3CFD76 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/timecontrol.cpp"; name = "timecontrol.cpp"; sourceTree = "<group>"; };
+		7A27ED414813C84C76DE5655 = { isa = PBXBuildFile; fileRef = 7C906F0DF8FFD433DE3CFD76; };
+		D225798EB52654FCC65BF5E4 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/ab/history.cpp"; name = "history.cpp"; sourceTree = "<group>"; };
+		855392FC9901B704C46AC2DC = { isa = PBXBuildFile; fileRef = D225798EB52654FCC65BF5E4; };
+		634399F0E6DC997928FA93C1 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/ab/search.cpp"; name = "search.cpp"; sourceTree = "<group>"; };
+		C4AADCB6289C8DD6961B559B = { isa = PBXBuildFile; fileRef = 634399F0E6DC997928FA93C1; };
+		E41B1B37B070B74ECCCB0DDF = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/mcts/node.cpp"; name = "node.cpp"; sourceTree = "<group>"; };
+		DEAD57E2F6E4C3545B75CB8C = { isa = PBXBuildFile; fileRef = E41B1B37B070B74ECCCB0DDF; };
+		F471EF9734FE80835A5933AE = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/search/mcts/search.cpp"; name = "search.cpp"; sourceTree = "<group>"; };
+		CE30C02334B273D4F3CA6EBF = { isa = PBXBuildFile; fileRef = F471EF9734FE80835A5933AE; };
+		559C0E79D0901D477DD83C81 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/database/dbclient.cpp"; name = "dbclient.cpp"; sourceTree = "<group>"; };
+		5543509A8193DB1D822F59F2 = { isa = PBXBuildFile; fileRef = 559C0E79D0901D477DD83C81; };
+		63F871595BF2EF41F2680401 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/database/dbtypes.cpp"; name = "dbtypes.cpp"; sourceTree = "<group>"; };
+		06792259D610DC98FF97033C = { isa = PBXBuildFile; fileRef = 63F871595BF2EF41F2680401; };
+		8CD8CACC1093F1F26B799743 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/database/dbutils.cpp"; name = "dbutils.cpp"; sourceTree = "<group>"; };
+		D885C8383CD0DCE0FA61EA40 = { isa = PBXBuildFile; fileRef = 8CD8CACC1093F1F26B799743; };
+		15AD6E06A36F4E1E1AD7B014 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/database/yxdbstorage.cpp"; name = "yxdbstorage.cpp"; sourceTree = "<group>"; };
+		78D239A3D69AB48F6DE058E1 = { isa = PBXBuildFile; fileRef = 15AD6E06A36F4E1E1AD7B014; };
+		994AF979BE974DA10219EAAA = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/config.cpp"; name = "config.cpp"; sourceTree = "<group>"; };
+		B26EE86006D5FC7625F83A48 = { isa = PBXBuildFile; fileRef = 994AF979BE974DA10219EAAA; };
+		8470ED490858EEAEB38D64F4 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/internalConfig.cpp"; name = "internalConfig.cpp"; sourceTree = "<group>"; };
+		73AE86B2A2C70D915887E498 = { isa = PBXBuildFile; fileRef = 8470ED490858EEAEB38D64F4; };
+		E44F5B6B6FBD434886C69002 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/command/command.cpp"; name = "command.cpp"; sourceTree = "<group>"; };
+		1995C305A2FDE97CC0C7B7B6 = { isa = PBXBuildFile; fileRef = E44F5B6B6FBD434886C69002; };
+		25D7970A0CC7A170001A2C87 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/eval/eval.cpp"; name = "eval.cpp"; sourceTree = "<group>"; };
+		E45FCF591E9D4AA2D6E06D15 = { isa = PBXBuildFile; fileRef = 25D7970A0CC7A170001A2C87; };
+		ECC0AB7ACAF83088B319D22A = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/eval/evaluator.cpp"; name = "evaluator.cpp"; sourceTree = "<group>"; };
+		0962492C16A820B050FA463C = { isa = PBXBuildFile; fileRef = ECC0AB7ACAF83088B319D22A; };
+		CD3781C840F43FD30DD9DBAE = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/eval/mix9svqnnue.cpp"; name = "mix9svqnnue.cpp"; sourceTree = "<group>"; };
+		002B82DBAE456680E628C4C4 = { isa = PBXBuildFile; fileRef = CD3781C840F43FD30DD9DBAE; };
+		726F6C25152B2BD33CD08960 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Vendor/Rapfi/Rapfi/eval/mix10nnue.cpp"; name = "mix10nnue.cpp"; sourceTree = "<group>"; };
+		3FC4CEA09E1DFCD1BE7CE2F0 = { isa = PBXBuildFile; fileRef = 726F6C25152B2BD33CD08960; };
+		646B4C6ED628CE64566A854E = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Bridge/Gomoku.cpp"; name = "Gomoku.cpp"; sourceTree = "<group>"; };
+		E6692675A291D8E3447316EB = { isa = PBXBuildFile; fileRef = 646B4C6ED628CE64566A854E; };
+		9FF5BF94B90569A1A8C0E56C = { isa = PBXFileReference; lastKnownFileType = "sourcecode.cpp.cpp"; path = "Bridge/Xiangqi.cpp"; name = "Xiangqi.cpp"; sourceTree = "<group>"; };
+		3D2C5F75A4E346A802AE0CF5 = { isa = PBXBuildFile; fileRef = 9FF5BF94B90569A1A8C0E56C; settings = { COMPILER_FLAGS = "-DStockfish=Pikafish -DIS_64BIT"; }; };
+		80BB3A311B004153BF9646FA = { isa = PBXFileReference; lastKnownFileType = "sourcecode.c.c"; path = "Vendor/Rapfi/Rapfi/external/lz4/src/lz4_all.c"; name = "lz4_all.c"; sourceTree = "<group>"; };
+		D8B01C3FC965C38A03F71456 = { isa = PBXBuildFile; fileRef = 80BB3A311B004153BF9646FA; };
+		66F4E5CB7A272C28F9F12F73 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.c.c"; path = "Vendor/Rapfi/Rapfi/external/lz4/src/xxhash.c"; name = "xxhash.c"; sourceTree = "<group>"; };
+		AAF290FABB38420AD98C693A = { isa = PBXBuildFile; fileRef = 66F4E5CB7A272C28F9F12F73; };
+		10135389BAA905F35F5535B9 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "Game/Variant.swift"; name = "Variant.swift"; sourceTree = "<group>"; };
+		80680EB6545809837FE4212F = { isa = PBXBuildFile; fileRef = 10135389BAA905F35F5535B9; };
+		293A2C68B97BB7FB93B6A12A = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "Game/Home.swift"; name = "Home.swift"; sourceTree = "<group>"; };
+		99CBF7FDD2F92540559C16DF = { isa = PBXBuildFile; fileRef = 293A2C68B97BB7FB93B6A12A; };
+		F45CBC15FC5E5A693C6244A8 = { isa = PBXFileReference; lastKnownFileType = "sourcecode.swift"; path = "Game/ClassicBoards.swift"; name = "ClassicBoards.swift"; sourceTree = "<group>"; };
+		7A0953728A2B75DEEFADA2E8 = { isa = PBXBuildFile; fileRef = F45CBC15FC5E5A693C6244A8; };
+		B31028D28A4C9769DEDD25EC = { isa = PBXFileReference; lastKnownFileType = "file"; path = "Assets/pikafish.nnue"; name = "pikafish.nnue"; sourceTree = "<group>"; };
+		67BCCD0DE4A70E7F394B73C6 = { isa = PBXBuildFile; fileRef = B31028D28A4C9769DEDD25EC; };
+		7E802F1CE3C182DF61DF181E = { isa = PBXFileReference; lastKnownFileType = "file"; path = "Assets/mix9svqfreestyle_bsmix.bin.lz4"; name = "mix9svqfreestyle_bsmix.bin.lz4"; sourceTree = "<group>"; };
+		8CF3AFA5F816CB1E38C0C8CD = { isa = PBXBuildFile; fileRef = 7E802F1CE3C182DF61DF181E; };
+		1BA8B1044E8EB684C4173276 = { isa = PBXFileReference; lastKnownFileType = "file"; path = "Assets/model210901.bin"; name = "model210901.bin"; sourceTree = "<group>"; };
+		9F1B6DF155EE2066ED523F3B = { isa = PBXBuildFile; fileRef = 1BA8B1044E8EB684C4173276; };
+		A7FE691AE5F59DFAAFB68DE1 = { isa = PBXFileReference; lastKnownFileType = "text"; path = "Assets/Pikafish-Authors.txt"; name = "Pikafish-Authors.txt"; sourceTree = "<group>"; };
+		75DFCF8FCCD2A8A950AFDEA1 = { isa = PBXBuildFile; fileRef = A7FE691AE5F59DFAAFB68DE1; };
+		C03A0AEE7FE4DB3F47B26E5D = { isa = PBXFileReference; lastKnownFileType = "text"; path = "Assets/Rapfi-Authors.txt"; name = "Rapfi-Authors.txt"; sourceTree = "<group>"; };
+		F8307CD50869FDE42F1EF888 = { isa = PBXBuildFile; fileRef = C03A0AEE7FE4DB3F47B26E5D; };
+		78D7C632E404FC45C2DAEEAE = { isa = PBXFileReference; lastKnownFileType = "net.daringfireball.markdown"; path = "Vendor/Pikafish/NNUE-License.md"; name = "NNUE-License.md"; sourceTree = "<group>"; };
+		74533C53A9D4932C9BABF779 = { isa = PBXBuildFile; fileRef = 78D7C632E404FC45C2DAEEAE; };
+		198C3333C9423210C4F9060D = { isa = PBXFileReference; lastKnownFileType = "text"; path = "Vendor/Rapfi/Networks-CC0.txt"; name = "Networks-CC0.txt"; sourceTree = "<group>"; };
+		C8EB9BC06D0B02B24B739A79 = { isa = PBXBuildFile; fileRef = 198C3333C9423210C4F9060D; };
 		2AB5EE99C75EEC66138B1BD7 = {
 			isa = PBXFileReference;
 			lastKnownFileType = "sourcecode.swift";
@@ -412,6 +570,78 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3DB7179123EE12B7A8F0A9C3,
+				50353F49DD1A2C2143FFF6AD,
+				7C4B7AF140FDC616C11A12DF,
+				E2F39A3DA5EFFE1005219AC2,
+				83CEA253F8184E20A2124C24,
+				37B6B5952BF6CD209B237472,
+				22D84E19C931AB9E34BC27FA,
+				839CE88C2E6AAC662C5E595D,
+				0888B2D18ED01BED85C7DA45,
+				5EFDDC98ABCF3877AD1BFDD0,
+				0FE44889D5A31FB47051E4CC,
+				98DB3B767ABC985E998ECCCD,
+				B0DBBC26F187B820B760EC01,
+				83B8E93B875074F2D509C514,
+				815211EDBCE00C847A8852E1,
+				DAF4FE1B38A4C0D6AD9F74B0,
+				44254A7CE4BEDC30688A9331,
+				3F1417A670DBB6349345253B,
+				D188872A2E5B9C5BB2B27EAD,
+				971A536A591CBC10E58D2637,
+				F905A4079C8C62E211AD1238,
+				0BC3F3E34F099DC44B236FD9,
+				60C21154960678B57432F57F,
+				5B7795DE0A4E777F5C87DE10,
+				A4B011CE4ACF321A1A178A9C,
+				20235283B467FF0168C06F6F,
+				EC2B03D7F15C679F9D069F2A,
+				276FA53151F40B6BDA0AB2C9,
+				87B501B6B7F1E771C90F3442,
+				6F43E81D4D54C824C5ECA4CF,
+				8E72918A9E75DE85CE1CA975,
+				FC1164BD03D5EBB630235222,
+				F76B020834CC55159B949F9F,
+				37D6564A2E2F6C460482E228,
+				1CBC1F34364761134BDA7389,
+				A6EAB9AEA8E768EBC338FF20,
+				3DFD092CEEA9CF086A01D823,
+				40D1347EB2E56459F14E3B1B,
+				99F258D3D1517C323D7F7D89,
+				D1B412A43CDE756F5B54B7C7,
+				34006D71B0B5FA6CD830C5CA,
+				A0A48D4BDC48E6D5109C9FFE,
+				0072A294D7A106C1EADC7788,
+				F2EA78A8FEC8E567A7ACE5D3,
+				DDFB857F411C2041356A9930,
+				42BEE54719F140E4F5BA408F,
+				52F4698DEFB6C692EB86E0E1,
+				E32545E067EB520033A5CB7E,
+				D27B2D259E4F9BCB62129271,
+				7A27ED414813C84C76DE5655,
+				855392FC9901B704C46AC2DC,
+				C4AADCB6289C8DD6961B559B,
+				DEAD57E2F6E4C3545B75CB8C,
+				CE30C02334B273D4F3CA6EBF,
+				5543509A8193DB1D822F59F2,
+				06792259D610DC98FF97033C,
+				D885C8383CD0DCE0FA61EA40,
+				78D239A3D69AB48F6DE058E1,
+				B26EE86006D5FC7625F83A48,
+				73AE86B2A2C70D915887E498,
+				1995C305A2FDE97CC0C7B7B6,
+				E45FCF591E9D4AA2D6E06D15,
+				0962492C16A820B050FA463C,
+				002B82DBAE456680E628C4C4,
+				3FC4CEA09E1DFCD1BE7CE2F0,
+				E6692675A291D8E3447316EB,
+				3D2C5F75A4E346A802AE0CF5,
+				D8B01C3FC965C38A03F71456,
+				AAF290FABB38420AD98C693A,
+				80680EB6545809837FE4212F,
+				99CBF7FDD2F92540559C16DF,
+				7A0953728A2B75DEEFADA2E8,
 				B27AAA492711B9CF6AED9B7D,
 				E83ACBB53B9A133879693A05,
 				30CD20E9E672C80626D21DB1,
@@ -457,6 +687,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				67BCCD0DE4A70E7F394B73C6,
+				8CF3AFA5F816CB1E38C0C8CD,
+				9F1B6DF155EE2066ED523F3B,
+				75DFCF8FCCD2A8A950AFDEA1,
+				F8307CD50869FDE42F1EF888,
+				74533C53A9D4932C9BABF779,
+				C8EB9BC06D0B02B24B739A79,
 				EA20954BFD778306E9AD052F,
 				18B570F3DDFD5567A3AEA01F,
 				2047A7ADB526FA1F2E96E579,
@@ -475,6 +712,9 @@
 			isa = PBXGroup;
 			name = Game;
 			children = (
+				10135389BAA905F35F5535B9,
+				293A2C68B97BB7FB93B6A12A,
+				F45CBC15FC5E5A693C6244A8,
 				2AB5EE99C75EEC66138B1BD7,
 				46FDC2757D63711F26732471,
 				AE1ACFD2B8F6EA2FE2215380,
@@ -488,6 +728,8 @@
 			isa = PBXGroup;
 			name = Bridge;
 			children = (
+				646B4C6ED628CE64566A854E,
+				9FF5BF94B90569A1A8C0E56C,
 				EFB3CD64CA4BAAF99EC8103A,
 				30DC4A18959C363911AAF3E8,
 			);
@@ -497,6 +739,75 @@
 			isa = PBXGroup;
 			name = Vendor;
 			children = (
+				827218E896D045170F1AE51E,
+				3839CA7B4C791F41A1C5FEAC,
+				6CBF58C96ABF39EA6FE3697C,
+				3E45DD5E8943D114CD1EC2EF,
+				F29E3F62A1A67504B34E696B,
+				A69BA9A7258290BAA3AB8AF8,
+				364F1ACA8702DB6C52185D15,
+				F02BFF20AF3ECB05E2464638,
+				E9F871100385FA67AC6D3997,
+				F04C6ADC6AFF7987F8B58526,
+				E7A74165A9EBDF2BE5E57B7D,
+				FEB37EAC0B1E81A3401B4205,
+				D71D3F1B563DC325322200C5,
+				449CCE01845B48F232DB999E,
+				F85A38F398911CC0E5B761A3,
+				62E666FF4DB3C8E88E6246FA,
+				58F9F556CECF2491C909C709,
+				1996DB6DC90AA7B95944A240,
+				31962E5F43E2B5F4E17A6F76,
+				E2CFE7577E361FE8ADF4D0EF,
+				6E2FF46557192DBC9F219A28,
+				4F857AB4501571349DA9C76D,
+				2E8748B29E0E159312221CF8,
+				5C5B108073D00B0B49ED6B19,
+				0D521D8373240CE80822BB48,
+				0729322A1B704406B25B0E02,
+				B571AA6B1FF2995BD9A4EA7F,
+				67298C66F91E1B43EEB9871A,
+				AA37AC8D71EEB923F9B83A22,
+				90E48496133998F7AA0FDA07,
+				F8160269C6521904B26B9B4B,
+				8882CE7DEBDF15269D21A331,
+				AF7374E9FE3D0B2BCAC26A27,
+				F6B159E63E1AE0D1CDC71EAD,
+				C3E0C9FFF9D0E26BEBCFC467,
+				269A8D13A0792AF94BEB299B,
+				4CB2C132D3FA0DE687779EE8,
+				768F24951BA46261D56F6D04,
+				DFE0E60E8E044431CB9D6178,
+				3F676142C8713EA0C11068A2,
+				BECD315A05C976DC7D660E4E,
+				D425D02586A716CF429454D0,
+				6A7F0E3723575614714449FD,
+				12DAF6011DBDA715092DC123,
+				84BA8463E13D27E7B70E05DA,
+				63BF79D7CD93E727909BF9B7,
+				600C564219CE1823570D8BCB,
+				A2AABCCE0B95B7F564FEDC33,
+				6ECF8B7B6EBEFD289B7F6678,
+				7C906F0DF8FFD433DE3CFD76,
+				D225798EB52654FCC65BF5E4,
+				634399F0E6DC997928FA93C1,
+				E41B1B37B070B74ECCCB0DDF,
+				F471EF9734FE80835A5933AE,
+				559C0E79D0901D477DD83C81,
+				63F871595BF2EF41F2680401,
+				8CD8CACC1093F1F26B799743,
+				15AD6E06A36F4E1E1AD7B014,
+				994AF979BE974DA10219EAAA,
+				8470ED490858EEAEB38D64F4,
+				E44F5B6B6FBD434886C69002,
+				25D7970A0CC7A170001A2C87,
+				ECC0AB7ACAF83088B319D22A,
+				CD3781C840F43FD30DD9DBAE,
+				726F6C25152B2BD33CD08960,
+				80BB3A311B004153BF9646FA,
+				66F4E5CB7A272C28F9F12F73,
+				78D7C632E404FC45C2DAEEAE,
+				198C3333C9423210C4F9060D,
 				B31C60B7CB5A2971428DC79F,
 				FB44BA32F18CACF451C5F84F,
 				EE219597887CC2B1FFEE290B,
@@ -531,6 +842,11 @@
 			isa = PBXGroup;
 			name = Assets;
 			children = (
+				B31028D28A4C9769DEDD25EC,
+				7E802F1CE3C182DF61DF181E,
+				1BA8B1044E8EB684C4173276,
+				A7FE691AE5F59DFAAFB68DE1,
+				C03A0AEE7FE4DB3F47B26E5D,
 				91308BE28C5C8847FFAA2BBF,
 				20C8551031D1924593F9605E,
 			);
@@ -560,6 +876,13 @@
 			name = Debug;
 			buildSettings = {
 				"ALWAYS_SEARCH_USER_PATHS" = NO;
+                "USE_HEADERMAP" = NO;
+                "HEADER_SEARCH_PATHS" = (
+                    "$(inherited)",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/cpptoml/include",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/simde/include",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/lz4/include",
+                );
 				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
 				"CLANG_ENABLE_MODULES" = YES;
 				"CLANG_ENABLE_OBJC_ARC" = YES;
@@ -592,6 +915,13 @@
 			name = Release;
 			buildSettings = {
 				"ALWAYS_SEARCH_USER_PATHS" = NO;
+                "USE_HEADERMAP" = NO;
+                "HEADER_SEARCH_PATHS" = (
+                    "$(inherited)",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/cpptoml/include",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/simde/include",
+                    "$(SRCROOT)/Vendor/Rapfi/Rapfi/external/lz4/include",
+                );
 				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
 				"CLANG_ENABLE_MODULES" = YES;
 				"CLANG_ENABLE_OBJC_ARC" = YES;
@@ -635,8 +965,8 @@
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
 				"CODE_SIGN_STYLE" = Automatic;
 				"DEVELOPMENT_TEAM" = Z69E6E9UCV;
-				"CURRENT_PROJECT_VERSION" = 2;
-				"MARKETING_VERSION" = "1.1";
+				"CURRENT_PROJECT_VERSION" = 4;
+				"MARKETING_VERSION" = "2.0";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "cn.sunnytools.pinechess";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SWIFT_VERSION" = "5.0";
@@ -645,7 +975,7 @@
 				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
 				"SUPPORTS_MACCATALYST" = NO;
 				"GENERATE_INFOPLIST_FILE" = YES;
-				"INFOPLIST_KEY_CFBundleDisplayName" = "国际象棋";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "松弈";
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.board-games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = YES;
@@ -666,8 +996,8 @@
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
 				"CODE_SIGN_STYLE" = Automatic;
 				"DEVELOPMENT_TEAM" = Z69E6E9UCV;
-				"CURRENT_PROJECT_VERSION" = 2;
-				"MARKETING_VERSION" = "1.1";
+				"CURRENT_PROJECT_VERSION" = 4;
+				"MARKETING_VERSION" = "2.0";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "cn.sunnytools.pinechess";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SWIFT_VERSION" = "5.0";
@@ -676,7 +1006,7 @@
 				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
 				"SUPPORTS_MACCATALYST" = NO;
 				"GENERATE_INFOPLIST_FILE" = YES;
-				"INFOPLIST_KEY_CFBundleDisplayName" = "国际象棋";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "松弈";
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.board-games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = YES;

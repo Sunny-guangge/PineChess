@@ -47,7 +47,7 @@ struct Setup: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 21) {
-                Heading("新对局")
+                Heading(game.variant.title + " · 新对局")
                 HStack(spacing: 12) {
                     ForEach([true, false], id: \.self) { solo in
                         Button { draft.solo = solo } label: {
@@ -76,7 +76,7 @@ struct Setup: View {
                         }
                     }
                     if draft.level == .starter {
-                        Label("对手常会错过吃子机会。你能一步将死时，点「提示」就能看走法。", systemImage: "lightbulb")
+                        Label(game.variant == .gomoku ? "对手会留出连五机会。点「提示」查看推荐落点。" : "对手常会错过吃子机会。你能一步将死时，点「提示」就能看走法。", systemImage: "lightbulb")
                             .font(.subheadline).foregroundStyle(Color.pine)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -84,15 +84,19 @@ struct Setup: View {
                     }
                     Text("我方执子").font(.headline)
                     HStack(spacing: 10) {
-                        ForEach([Side.white, .black, nil], id: \.self) { color in
+                        ForEach([game.variant.first, game.variant.first.opposite, nil], id: \.self) { color in
                             Button { draft.side = color } label: {
                                 VStack(spacing: 4) {
                                     if let color {
-                                        Piece(color == .white ? "K" : "k").frame(width: 34)
+                                        switch game.variant {
+                                        case .chess: Piece(color == .white ? "K" : "k").frame(width: 34)
+                                        case .xiangqi: Disc(piece: color == .white ? "K" : "k").frame(width: 34)
+                                        case .gomoku: Disc(piece: color == .white ? "O" : "o").frame(width: 34)
+                                        }
                                     } else {
                                         Image(systemName: "shuffle").font(.system(size: 23, weight: .medium)).frame(height: 34)
                                     }
-                                    Text(color?.rawValue ?? "随机").font(.subheadline)
+                                    Text(color.map { game.variant.name($0) } ?? "随机").font(.subheadline)
                                 }.padding(.vertical, 10).modifier(Selection(selected: color == draft.side))
                             }
                         }
@@ -115,6 +119,7 @@ struct Setup: View {
 }
 
 struct Preferences: View {
+    var variant: Variant? = nil
     @AppStorage("palette") private var palette = Palette.garden
     @AppStorage("guides") private var guides = true
     @AppStorage("coordinates") private var coordinates = true
@@ -125,35 +130,39 @@ struct Preferences: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Heading("设置")
-                Text("棋盘配色").font(.headline)
-                HStack(spacing: 10) {
-                    ForEach(Palette.allCases, id: \.self) { p in
-                        Button { palette = p } label: {
-                            VStack(spacing: 6) {
-                                VStack(spacing: 0) {
-                                    HStack(spacing: 0) { p.light; p.dark; p.light; p.dark }
-                                    HStack(spacing: 0) { p.dark; p.light; p.dark; p.light }
-                                }.frame(width: 60, height: 30).clipShape(RoundedRectangle(cornerRadius: 6))
-                                Text(p.rawValue).font(.subheadline)
-                            }.padding(.vertical, 11).modifier(Selection(selected: palette == p))
-                        }.buttonStyle(.plain)
+                if variant == nil || variant == .chess {
+                    Text("国际象棋配色").font(.headline)
+                    HStack(spacing: 10) {
+                        ForEach(Palette.allCases, id: \.self) { p in
+                            Button { palette = p } label: {
+                                VStack(spacing: 6) {
+                                    VStack(spacing: 0) {
+                                        HStack(spacing: 0) { p.light; p.dark; p.light; p.dark }
+                                        HStack(spacing: 0) { p.dark; p.light; p.dark; p.light }
+                                    }.frame(width: 60, height: 30).clipShape(RoundedRectangle(cornerRadius: 6))
+                                    Text(p.rawValue).font(.subheadline)
+                                }.padding(.vertical, 11).modifier(Selection(selected: palette == p))
+                            }.buttonStyle(.plain)
+                        }
                     }
                 }
                 VStack(spacing: 13) {
-                    Toggle("显示合法走法", isOn: $guides)
-                    Divider()
+                    if variant != .gomoku {
+                        Toggle("显示合法走法", isOn: $guides)
+                        Divider()
+                    }
                     Toggle("显示棋盘坐标", isOn: $coordinates)
                     Divider()
                     Toggle("落子振动", isOn: $haptics)
                     Divider()
                     Toggle("落子音效", isOn: $sound)
                 }.toggleStyle(.switch).padding().background(Color.card, in: RoundedRectangle(cornerRadius: 18))
-                Text("点选棋子再点目标格，或直接拖动。时钟仅记录用时。三次重复局面或达到五十回合规则时自动判和。")
+                Text(variant?.rules ?? "所有对局均在本机运行。三种棋分别保存进度，时钟只记录思考时间。")
                     .font(.footnote).foregroundStyle(Color.muted)
                 Button { showLicense = true } label: {
                     HStack {
                         Emblem().frame(width: 25)
-                        Text("Stockfish 19 · 开源许可").font(.subheadline)
+                        Text("本地引擎与开源许可").font(.subheadline)
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption)
                     }.foregroundStyle(Color.pine)
@@ -166,7 +175,10 @@ struct Preferences: View {
                     Heading("开源许可")
                     Text("Stockfish © 2004–2026 The Stockfish developers")
                     Link("Stockfish 官网", destination: URL(string: "https://stockfishchess.org/")!)
-                    ForEach(["AUTHORS", "Copying.txt"], id: \.self) { name in
+                    Link("Pikafish · 中国象棋", destination: URL(string: "https://github.com/official-pikafish/Pikafish")!)
+                    Text("Pikafish 神经网络权重未经许可不得商用。")
+                    Link("Rapfi · 五子棋", destination: URL(string: "https://github.com/dhbloo/rapfi")!)
+                    ForEach(["AUTHORS", "Pikafish-Authors.txt", "Rapfi-Authors.txt", "NNUE-License.md", "Networks-CC0.txt", "Copying.txt"], id: \.self) { name in
                         if let file = Bundle.main.url(forResource: name, withExtension: nil),
                            let text = try? String(contentsOf: file, encoding: .utf8) {
                             Text(verbatim: text).font(.caption).textSelection(.enabled)
@@ -188,7 +200,7 @@ struct RecordList: View {
                 if position.san.isEmpty {
                     VStack(spacing: 10) {
                         Image(systemName: "book.pages").font(.title2)
-                        Text("白方先行").font(.subheadline)
+                        Text(position.variant.opening).font(.subheadline)
                     }.foregroundStyle(Color.muted).frame(maxWidth: .infinity).padding(.top, 30)
                 } else {
                     VStack(spacing: 3) {
@@ -227,13 +239,13 @@ struct Scoresheet: View {
             let width = box.size.width-40
             let available = box.size.height-167
             let wide = width > available * 1.24
-            let side = max(80, wide ? min(width*0.55, available) : min(width, available*0.68))
+            let side = max(80, wide ? min(width*0.55/game.variant.aspect, available) : min(width/game.variant.aspect, available*0.68))
             VStack(spacing: 14) {
                 Heading("对局棋谱")
                 let layout = wide ? AnyLayout(HStackLayout(spacing: 16)) : AnyLayout(VStackLayout(spacing: 16))
                 layout {
-                    Board(position: Position(Array(game.line.prefix(ply)))!, flipped: game.flipped)
-                        .frame(width: side, height: side)
+                    GameBoard(position: Position(Array(game.line.prefix(ply)), variant: game.variant)!, flipped: game.flipped)
+                        .frame(width: side * game.variant.aspect, height: side)
                     RecordList(position: game.position, jump: { ply = $0 }, cursor: ply)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(Color.card, in: RoundedRectangle(cornerRadius: 16))
@@ -272,7 +284,7 @@ struct RecentMoves: View {
                 Divider().padding(.horizontal, 14)
                 if rows == 0 {
                     Spacer()
-                    Text("白方先行").font(.subheadline).foregroundStyle(Color.muted)
+                    Text(position.variant.opening).font(.subheadline).foregroundStyle(Color.muted)
                     Spacer()
                 } else {
                     ForEach(max(0, rows-capacity)..<rows, id: \.self) { i in

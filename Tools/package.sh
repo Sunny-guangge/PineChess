@@ -9,6 +9,6 @@ mkdir -p Build
 stage=$(mktemp -d .build/staging.XXXXXX)
 mkdir "$stage/Payload"
 ditto --norsrc --noextattr "$app" "$stage/Payload/PineChess.app"
-(cd "$stage" && /usr/bin/zip -q -r -X PineChess-1.1.ipa Payload)
-mv "$stage/PineChess-1.1.ipa" Build/
-echo "Created Build/PineChess-1.1.ipa"
+(cd "$stage" && /usr/bin/zip -q -r -X PineChess-2.0.ipa Payload)
+mv "$stage/PineChess-2.0.ipa" Build/
+echo "Created Build/PineChess-2.0.ipa"

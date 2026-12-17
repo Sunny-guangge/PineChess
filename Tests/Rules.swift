@@ -136,5 +136,99 @@ import Foundation
         precondition(game.line.count == 1)
         print("✓ Game over, undo mate, pause/resume during engine turn")
         print("✓ Two players, auto flip, save & resume, underpromotion choices, black AI opening, undo, stale search, hint")
+        game.leave()
+        try await variants(store, assets: URL(fileURLWithPath: path).deletingLastPathComponent())
+    }
+
+    @MainActor static func variants(_ store: UserDefaults, assets: URL) async throws {
+        func board(_ line: String, _ variant: Variant = .gomoku) -> Position {
+            Position(line.split(separator: " ").map(String.init), variant: variant)!
+        }
+        for kind in [Variant.xiangqi, .gomoku] {
+            for width: CGFloat in [276, 361, 412, 765] {
+                for rotated in [false, true] {
+                    let g = GridGeometry(variant: kind, flipped: rotated, width: width)
+                    for square in 0..<(g.cols * g.rows) {
+                        let point = g.center(square)
+                        precondition(g.index(point) == square)
+                        precondition(g.index(CGPoint(x:point.x + g.step*0.47, y:point.y - g.step*0.47)) == square)
+                        let opposite = GridGeometry(variant: kind, flipped: !rotated, width: width).center(square)
+                        precondition(abs(point.x+opposite.x-width) < 0.001 && abs(point.y+opposite.y-g.height) < 0.001)
+                    }
+                    precondition(g.index(CGPoint(x: 0, y: 0)) == nil)
+                }
+            }
+        }
+        print("✓ Every intersection and flipped hit target on phone and tablet")
+        let opening = board("", .xiangqi)
+        precondition(opening.legal.count == 44 && opening.board[4] == "K" && opening.board[85] == "k")
+        let replies = opening.legal.reduce(0) { $0 + Position([$1.uci], variant: .xiangqi)!.legal.count }
+        precondition(replies == 1920)
+        precondition(Position(["a0a9"], variant: .xiangqi) == nil)
+        precondition(board("h2e2 h9g7", .xiangqi).san == ["炮二平五", "马8进7"])
+        let repetition = board("b0c2 b9c7 c2b0 c7b9 b0c2 b9c7 c2b0 c7b9", .xiangqi)
+        precondition(repetition.status == .draw)
+        let cannon = board("h2h9", .xiangqi)
+        precondition(cannon.taken == ["n"] && cannon.board[88] == "C")
+        print("✓ Pikafish perft(1/2), blocked rook, notation and cannon capture")
+        let empty = board("")
+        precondition(empty.turn == .black && empty.legal.count == 225)
+        for invalid in [["a1","a1"],["o16"],["p1"],["a0"],["a01"],["a"],[""],["a-1"]] {
+            precondition(Position(invalid, variant: .gomoku) == nil)
+        }
+        for line in ["a1 a3 b1 b3 c1 c3 d1 d3 e1", "a1 b2 a2 b3 a3 b4 a4 b5 a5",
+                     "a1 b1 b2 c1 c3 d1 d4 e1 e5", "o1 a2 n2 b2 m3 c2 l4 d2 k5",
+                     "a1 a3 b1 b3 c1 c3 e1 d3 f1 g5 d1"] {
+            let five = board(line)
+            precondition(five.status == .five && five.legal.isEmpty && five.winning.count >= 5 && five.winner == .black)
+            precondition(Position((line+" h9").split(separator: " ").map(String.init), variant: .gomoku) == nil)
+        }
+        precondition(board("a3 a1 c4 b1 e5 c1 g5 d1 g7 e1").result == "白方获胜")
+        precondition(!board("m1 a6 n1 a7 o1 a8 a2 b6 b2").status.ended)
+        precondition(board("h8 i8 h7 i7 h6 i6 h5 i5").mates.count == 2)
+        print("✓ Gomoku four axes, edges, illegal cells, extra moves, overline and both winners")
+        for kind in [Variant.xiangqi, .gomoku] {
+            let path = assets.appendingPathComponent(kind.resource).path
+            let start = kind == .xiangqi ? board("h2e2", kind) : board("h8")
+            for level in Difficulty.allCases {
+                let reply = Bot.bestMove(start, level: level, path: path)
+                precondition(start.legal.contains { $0.uci == reply })
+                print("✓", kind.engine, level.name, reply!)
+            }
+            if kind == .gomoku {
+                let forced = board("h8 i8 h7 i7 h6 i6 h5 i5")
+                let reply = Bot.bestMove(forced, level: .master, path: path)
+                precondition(forced.mates.contains { $0.uci == reply })
+                precondition(Bot.bestMove(empty, level: .first, path: path) == "h8")
+            }
+            let game = Match(variant: kind, storage: store, networkPath: path)
+            precondition(game.position.turn == kind.first && game.human == kind.first)
+            game.new(Options(solo: false, rotate: true))
+            if kind == .xiangqi { game.tap(25); game.tap(22) } else { game.tap(112); game.tap(112) }
+            precondition(game.line == (kind == .xiangqi ? ["h2e2"] : ["h8"]) && game.flipped)
+            game.leave()
+            let copy = Match(variant: kind, storage: store, networkPath: path)
+            precondition(copy.line == game.line && copy.flipped)
+            copy.undo()
+            precondition(copy.line.isEmpty && !copy.flipped)
+            copy.resume()
+            copy.new(Options(level: .first, side: kind.first.opposite))
+            try await Task.sleep(for: .seconds(2))
+            precondition(copy.line.count == 1 && !copy.canUndo && copy.flipped)
+            copy.requestHint()
+            try await Task.sleep(for: .seconds(3))
+            precondition(copy.hint != nil && copy.line.count == 1)
+            copy.move(from: copy.hint!.from, to: copy.hint!.to)
+            copy.undo()
+            try await Task.sleep(for: .seconds(1))
+            precondition(copy.line.count == 1)
+            copy.leave()
+            print("✓", kind.engine, "AI opening, two players, rotation, reload, hint, undo and stale reply")
+        }
+        for kind in Variant.allCases {
+            let restored = Match(variant: kind, storage: store)
+            precondition(restored.line.count == 1 && restored.position.variant == kind)
+        }
+        print("✓ Three independent save slots")
     }
 }
