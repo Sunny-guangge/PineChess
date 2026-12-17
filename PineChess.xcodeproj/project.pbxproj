@@ -1,0 +1,748 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		2AB5EE99C75EEC66138B1BD7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/App.swift";
+			name = "App.swift";
+			sourceTree = "<group>";
+		};
+		B27AAA492711B9CF6AED9B7D = {
+			isa = PBXBuildFile;
+			fileRef = 2AB5EE99C75EEC66138B1BD7;
+		};
+		46FDC2757D63711F26732471 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/Artwork.swift";
+			name = "Artwork.swift";
+			sourceTree = "<group>";
+		};
+		E83ACBB53B9A133879693A05 = {
+			isa = PBXBuildFile;
+			fileRef = 46FDC2757D63711F26732471;
+		};
+		AE1ACFD2B8F6EA2FE2215380 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/Board.swift";
+			name = "Board.swift";
+			sourceTree = "<group>";
+		};
+		30CD20E9E672C80626D21DB1 = {
+			isa = PBXBuildFile;
+			fileRef = AE1ACFD2B8F6EA2FE2215380;
+		};
+		2A87C45C31BAB792BE64695A = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/Match.swift";
+			name = "Match.swift";
+			sourceTree = "<group>";
+		};
+		A86587EA7169B6F2F82B26A8 = {
+			isa = PBXBuildFile;
+			fileRef = 2A87C45C31BAB792BE64695A;
+		};
+		A472D251FE4A80410DCBFF45 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/Panels.swift";
+			name = "Panels.swift";
+			sourceTree = "<group>";
+		};
+		B37F0F20105C6627303E8DE7 = {
+			isa = PBXBuildFile;
+			fileRef = A472D251FE4A80410DCBFF45;
+		};
+		B4093BAA37E54C6ABE41BC49 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Game/Table.swift";
+			name = "Table.swift";
+			sourceTree = "<group>";
+		};
+		DBF2C8C223A223A04CDBBE9B = {
+			isa = PBXBuildFile;
+			fileRef = B4093BAA37E54C6ABE41BC49;
+		};
+		EFB3CD64CA4BAAF99EC8103A = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Bridge/Chess.cpp";
+			name = "Chess.cpp";
+			sourceTree = "<group>";
+		};
+		48978D7E8A7C69F7CD65FC9F = {
+			isa = PBXBuildFile;
+			fileRef = EFB3CD64CA4BAAF99EC8103A;
+		};
+		B31C60B7CB5A2971428DC79F = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/attacks.cpp";
+			name = "attacks.cpp";
+			sourceTree = "<group>";
+		};
+		045078F8B452D32958D92A0C = {
+			isa = PBXBuildFile;
+			fileRef = B31C60B7CB5A2971428DC79F;
+		};
+		FB44BA32F18CACF451C5F84F = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/benchmark.cpp";
+			name = "benchmark.cpp";
+			sourceTree = "<group>";
+		};
+		6E48264F1B247D810B87E2A3 = {
+			isa = PBXBuildFile;
+			fileRef = FB44BA32F18CACF451C5F84F;
+		};
+		EE219597887CC2B1FFEE290B = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/bitboard.cpp";
+			name = "bitboard.cpp";
+			sourceTree = "<group>";
+		};
+		23C840B28C18CAA8FE634373 = {
+			isa = PBXBuildFile;
+			fileRef = EE219597887CC2B1FFEE290B;
+		};
+		F3B396F536BE1BFEBF396486 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/engine.cpp";
+			name = "engine.cpp";
+			sourceTree = "<group>";
+		};
+		A89AA280471BF0DE00476A78 = {
+			isa = PBXBuildFile;
+			fileRef = F3B396F536BE1BFEBF396486;
+		};
+		6C4E8A51F4A109A4B5EA7FFC = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/evaluate.cpp";
+			name = "evaluate.cpp";
+			sourceTree = "<group>";
+		};
+		41E59CF26DB983E207E8601E = {
+			isa = PBXBuildFile;
+			fileRef = 6C4E8A51F4A109A4B5EA7FFC;
+		};
+		FB18238C59080AD6A9581BD8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/memory.cpp";
+			name = "memory.cpp";
+			sourceTree = "<group>";
+		};
+		67B77AB27F47791EFB6EC4DE = {
+			isa = PBXBuildFile;
+			fileRef = FB18238C59080AD6A9581BD8;
+		};
+		01194EC49E052BA749A6B065 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/misc.cpp";
+			name = "misc.cpp";
+			sourceTree = "<group>";
+		};
+		D5A744236F6BF58E198FA706 = {
+			isa = PBXBuildFile;
+			fileRef = 01194EC49E052BA749A6B065;
+		};
+		57F29BA9B8BC57B99DDEE9BE = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/movegen.cpp";
+			name = "movegen.cpp";
+			sourceTree = "<group>";
+		};
+		1269EA604308169CA06CFDDE = {
+			isa = PBXBuildFile;
+			fileRef = 57F29BA9B8BC57B99DDEE9BE;
+		};
+		EDD71697DF10048CB8C5FB97 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/movepick.cpp";
+			name = "movepick.cpp";
+			sourceTree = "<group>";
+		};
+		A57F05882EAA7DB40B7B401B = {
+			isa = PBXBuildFile;
+			fileRef = EDD71697DF10048CB8C5FB97;
+		};
+		7030813E95655F0FA7C7300A = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/features/full_threats.cpp";
+			name = "full_threats.cpp";
+			sourceTree = "<group>";
+		};
+		78CEDE66926F07BFB35FE5AC = {
+			isa = PBXBuildFile;
+			fileRef = 7030813E95655F0FA7C7300A;
+		};
+		22BA044154F6108433FFD048 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/features/half_ka_v2_hm.cpp";
+			name = "half_ka_v2_hm.cpp";
+			sourceTree = "<group>";
+		};
+		447D3028AE85BE000E75AC89 = {
+			isa = PBXBuildFile;
+			fileRef = 22BA044154F6108433FFD048;
+		};
+		756F3F08283B238E76EF4F91 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/features/pp_3wide.cpp";
+			name = "pp_3wide.cpp";
+			sourceTree = "<group>";
+		};
+		585EA753E1650524EDF51DA1 = {
+			isa = PBXBuildFile;
+			fileRef = 756F3F08283B238E76EF4F91;
+		};
+		493AC0F4598B4BE96B3D0B11 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/network.cpp";
+			name = "network.cpp";
+			sourceTree = "<group>";
+		};
+		DEC586422616B42ECA4CDCD0 = {
+			isa = PBXBuildFile;
+			fileRef = 493AC0F4598B4BE96B3D0B11;
+		};
+		964D36F38977E54593729DCA = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/nnue_accumulator.cpp";
+			name = "nnue_accumulator.cpp";
+			sourceTree = "<group>";
+		};
+		8046AB29A8B66BE1F2421D40 = {
+			isa = PBXBuildFile;
+			fileRef = 964D36F38977E54593729DCA;
+		};
+		B5432AB87984069B8EFA8873 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/nnue/nnue_misc.cpp";
+			name = "nnue_misc.cpp";
+			sourceTree = "<group>";
+		};
+		280239210EDC1853AC8108A4 = {
+			isa = PBXBuildFile;
+			fileRef = B5432AB87984069B8EFA8873;
+		};
+		59387DE50769118017D2C6F8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/position.cpp";
+			name = "position.cpp";
+			sourceTree = "<group>";
+		};
+		3320EC6725838A37EDE49749 = {
+			isa = PBXBuildFile;
+			fileRef = 59387DE50769118017D2C6F8;
+		};
+		722B34D9AC6841F8169D6AEB = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/score.cpp";
+			name = "score.cpp";
+			sourceTree = "<group>";
+		};
+		415AAFFF51AB36628F4C8DAE = {
+			isa = PBXBuildFile;
+			fileRef = 722B34D9AC6841F8169D6AEB;
+		};
+		275C11FE40364391F7156488 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/search.cpp";
+			name = "search.cpp";
+			sourceTree = "<group>";
+		};
+		255E938F8760F67890348810 = {
+			isa = PBXBuildFile;
+			fileRef = 275C11FE40364391F7156488;
+		};
+		E48BC7114593EC982F298AA6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/syzygy/tbprobe.cpp";
+			name = "tbprobe.cpp";
+			sourceTree = "<group>";
+		};
+		EDA081CBBA62A1CAC32CACC1 = {
+			isa = PBXBuildFile;
+			fileRef = E48BC7114593EC982F298AA6;
+		};
+		26DBFCBDED167F1B8D38FF5B = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/thread.cpp";
+			name = "thread.cpp";
+			sourceTree = "<group>";
+		};
+		FEB287A611F4DD9AE91B85DF = {
+			isa = PBXBuildFile;
+			fileRef = 26DBFCBDED167F1B8D38FF5B;
+		};
+		3C1B3CB7C6014C0F1D4F8494 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/timeman.cpp";
+			name = "timeman.cpp";
+			sourceTree = "<group>";
+		};
+		CF3D7D7B3AC5F555B13E1A3A = {
+			isa = PBXBuildFile;
+			fileRef = 3C1B3CB7C6014C0F1D4F8494;
+		};
+		94171EE96C91F7772746BFEE = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/tt.cpp";
+			name = "tt.cpp";
+			sourceTree = "<group>";
+		};
+		AD7FAE6967F46C5FDD69F57D = {
+			isa = PBXBuildFile;
+			fileRef = 94171EE96C91F7772746BFEE;
+		};
+		293FE8D914F13DD2649E1F60 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/tune.cpp";
+			name = "tune.cpp";
+			sourceTree = "<group>";
+		};
+		2985305E1DF7B31941783B61 = {
+			isa = PBXBuildFile;
+			fileRef = 293FE8D914F13DD2649E1F60;
+		};
+		8619706626C0A107760A76CB = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/uci.cpp";
+			name = "uci.cpp";
+			sourceTree = "<group>";
+		};
+		9817DB2714F96CB760386815 = {
+			isa = PBXBuildFile;
+			fileRef = 8619706626C0A107760A76CB;
+		};
+		3095D755A39E714D5F955E90 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.cpp.cpp";
+			path = "Vendor/Stockfish/src/ucioption.cpp";
+			name = "ucioption.cpp";
+			sourceTree = "<group>";
+		};
+		8083D271AB6A5AD0C3D2B38F = {
+			isa = PBXBuildFile;
+			fileRef = 3095D755A39E714D5F955E90;
+		};
+		91308BE28C5C8847FFAA2BBF = {
+			isa = PBXFileReference;
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets/Images.xcassets";
+			name = "Images.xcassets";
+			sourceTree = "<group>";
+		};
+		EA20954BFD778306E9AD052F = {
+			isa = PBXBuildFile;
+			fileRef = 91308BE28C5C8847FFAA2BBF;
+		};
+		20C8551031D1924593F9605E = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = "Assets/nn-1a298aa575a0.nnue";
+			name = "nn-1a298aa575a0.nnue";
+			sourceTree = "<group>";
+		};
+		18B570F3DDFD5567A3AEA01F = {
+			isa = PBXBuildFile;
+			fileRef = 20C8551031D1924593F9605E;
+		};
+		BB7DA511315CC8491F99597D = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = "Vendor/Stockfish/AUTHORS";
+			name = AUTHORS;
+			sourceTree = "<group>";
+		};
+		2047A7ADB526FA1F2E96E579 = {
+			isa = PBXBuildFile;
+			fileRef = BB7DA511315CC8491F99597D;
+		};
+		7E0F68A970B91FD141998208 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = "Vendor/Stockfish/Copying.txt";
+			name = "Copying.txt";
+			sourceTree = "<group>";
+		};
+		C89BF1382E5355CBA51B4FE8 = {
+			isa = PBXBuildFile;
+			fileRef = 7E0F68A970B91FD141998208;
+		};
+		30DC4A18959C363911AAF3E8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.c.h";
+			path = "Bridge/Chess.h";
+			name = "Chess.h";
+			sourceTree = "<group>";
+		};
+		2EB56BE3C2D93CDAB0C52E67 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B27AAA492711B9CF6AED9B7D,
+				E83ACBB53B9A133879693A05,
+				30CD20E9E672C80626D21DB1,
+				A86587EA7169B6F2F82B26A8,
+				B37F0F20105C6627303E8DE7,
+				DBF2C8C223A223A04CDBBE9B,
+				48978D7E8A7C69F7CD65FC9F,
+				045078F8B452D32958D92A0C,
+				6E48264F1B247D810B87E2A3,
+				23C840B28C18CAA8FE634373,
+				A89AA280471BF0DE00476A78,
+				41E59CF26DB983E207E8601E,
+				67B77AB27F47791EFB6EC4DE,
+				D5A744236F6BF58E198FA706,
+				1269EA604308169CA06CFDDE,
+				A57F05882EAA7DB40B7B401B,
+				78CEDE66926F07BFB35FE5AC,
+				447D3028AE85BE000E75AC89,
+				585EA753E1650524EDF51DA1,
+				DEC586422616B42ECA4CDCD0,
+				8046AB29A8B66BE1F2421D40,
+				280239210EDC1853AC8108A4,
+				3320EC6725838A37EDE49749,
+				415AAFFF51AB36628F4C8DAE,
+				255E938F8760F67890348810,
+				EDA081CBBA62A1CAC32CACC1,
+				FEB287A611F4DD9AE91B85DF,
+				CF3D7D7B3AC5F555B13E1A3A,
+				AD7FAE6967F46C5FDD69F57D,
+				2985305E1DF7B31941783B61,
+				9817DB2714F96CB760386815,
+				8083D271AB6A5AD0C3D2B38F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF39DD055C3EF8226FBE929D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		87DF60DE337FB58864343E39 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA20954BFD778306E9AD052F,
+				18B570F3DDFD5567A3AEA01F,
+				2047A7ADB526FA1F2E96E579,
+				C89BF1382E5355CBA51B4FE8,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC4A695F02A8A53A129DCB9A = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "PineChess.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		E3E82846C32567811615378F = {
+			isa = PBXGroup;
+			name = Game;
+			children = (
+				2AB5EE99C75EEC66138B1BD7,
+				46FDC2757D63711F26732471,
+				AE1ACFD2B8F6EA2FE2215380,
+				2A87C45C31BAB792BE64695A,
+				A472D251FE4A80410DCBFF45,
+				B4093BAA37E54C6ABE41BC49,
+			);
+			sourceTree = "<group>";
+		};
+		34214AAA545394C0A712B4C4 = {
+			isa = PBXGroup;
+			name = Bridge;
+			children = (
+				EFB3CD64CA4BAAF99EC8103A,
+				30DC4A18959C363911AAF3E8,
+			);
+			sourceTree = "<group>";
+		};
+		D96159FF30AF16EA68B338C5 = {
+			isa = PBXGroup;
+			name = Vendor;
+			children = (
+				B31C60B7CB5A2971428DC79F,
+				FB44BA32F18CACF451C5F84F,
+				EE219597887CC2B1FFEE290B,
+				F3B396F536BE1BFEBF396486,
+				6C4E8A51F4A109A4B5EA7FFC,
+				FB18238C59080AD6A9581BD8,
+				01194EC49E052BA749A6B065,
+				57F29BA9B8BC57B99DDEE9BE,
+				EDD71697DF10048CB8C5FB97,
+				7030813E95655F0FA7C7300A,
+				22BA044154F6108433FFD048,
+				756F3F08283B238E76EF4F91,
+				493AC0F4598B4BE96B3D0B11,
+				964D36F38977E54593729DCA,
+				B5432AB87984069B8EFA8873,
+				59387DE50769118017D2C6F8,
+				722B34D9AC6841F8169D6AEB,
+				275C11FE40364391F7156488,
+				E48BC7114593EC982F298AA6,
+				26DBFCBDED167F1B8D38FF5B,
+				3C1B3CB7C6014C0F1D4F8494,
+				94171EE96C91F7772746BFEE,
+				293FE8D914F13DD2649E1F60,
+				8619706626C0A107760A76CB,
+				3095D755A39E714D5F955E90,
+				BB7DA511315CC8491F99597D,
+				7E0F68A970B91FD141998208,
+			);
+			sourceTree = "<group>";
+		};
+		20E338624CEE29D0EFFEAD85 = {
+			isa = PBXGroup;
+			name = Assets;
+			children = (
+				91308BE28C5C8847FFAA2BBF,
+				20C8551031D1924593F9605E,
+			);
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				FC4A695F02A8A53A129DCB9A,
+			);
+			sourceTree = "<group>";
+		};
+		DC76E9F0C0006E8F919E0C51 = {
+			isa = PBXGroup;
+			children = (
+				E3E82846C32567811615378F,
+				34214AAA545394C0A712B4C4,
+				D96159FF30AF16EA68B338C5,
+				20E338624CEE29D0EFFEAD85,
+				FE0A091FDBFB3E9C31B7A1BD,
+			);
+			sourceTree = "<group>";
+		};
+		89E1FD6268CC0F221A2BE178 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				"ALWAYS_SEARCH_USER_PATHS" = NO;
+				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+				"CLANG_ENABLE_MODULES" = YES;
+				"CLANG_ENABLE_OBJC_ARC" = YES;
+				SDKROOT = iphoneos;
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"GCC_OPTIMIZATION_LEVEL" = 3;
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"NDEBUG=1",
+					"NNUE_EMBEDDING_OFF=1",
+					"USE_POPCNT=1",
+				);
+				"ENABLE_USER_SCRIPT_SANDBOXING" = YES;
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_COMPILATION_MODE" = singlefile;
+				"DEBUG_INFORMATION_FORMAT" = dwarf;
+				"ONLY_ACTIVE_ARCH" = YES;
+				"MTL_FAST_MATH" = YES;
+				"COPY_PHASE_STRIP" = NO;
+				"ENABLE_NS_ASSERTIONS" = NO;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = DEBUG;
+				"OTHER_CPLUSPLUSFLAGS[arch=arm64]" = (
+					"$(inherited)",
+					"-DUSE_NEON=8",
+				);
+			};
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				"ALWAYS_SEARCH_USER_PATHS" = NO;
+				"CLANG_CXX_LANGUAGE_STANDARD" = "c++17";
+				"CLANG_ENABLE_MODULES" = YES;
+				"CLANG_ENABLE_OBJC_ARC" = YES;
+				SDKROOT = iphoneos;
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"GCC_OPTIMIZATION_LEVEL" = 3;
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"NDEBUG=1",
+					"NNUE_EMBEDDING_OFF=1",
+					"USE_POPCNT=1",
+				);
+				"ENABLE_USER_SCRIPT_SANDBOXING" = YES;
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SWIFT_COMPILATION_MODE" = wholemodule;
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ONLY_ACTIVE_ARCH" = NO;
+				"MTL_FAST_MATH" = YES;
+				"COPY_PHASE_STRIP" = NO;
+				"ENABLE_NS_ASSERTIONS" = NO;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "";
+				"OTHER_CPLUSPLUSFLAGS[arch=arm64]" = (
+					"$(inherited)",
+					"-DUSE_NEON=8",
+				);
+			};
+		};
+		862894B703A6DEDF96A9DD6C = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+			buildConfigurations = (
+				89E1FD6268CC0F221A2BE178,
+				E6DE6C99132752C914FEF632,
+			);
+		};
+		7082CC0B6FC1282FCEABD07A = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
+				"CODE_SIGN_STYLE" = Automatic;
+				"DEVELOPMENT_TEAM" = Z69E6E9UCV;
+				"CURRENT_PROJECT_VERSION" = 2;
+				"MARKETING_VERSION" = "1.1";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "cn.sunnytools.pinechess";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "Bridge/Chess.h";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = NO;
+				"GENERATE_INFOPLIST_FILE" = YES;
+				"INFOPLIST_KEY_CFBundleDisplayName" = "国际象棋";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.board-games";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UIUserInterfaceStyle" = Light;
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		639A7CA24D39909E713B47F7 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = AppIcon;
+				"CODE_SIGN_STYLE" = Automatic;
+				"DEVELOPMENT_TEAM" = Z69E6E9UCV;
+				"CURRENT_PROJECT_VERSION" = 2;
+				"MARKETING_VERSION" = "1.1";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "cn.sunnytools.pinechess";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "Bridge/Chess.h";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = NO;
+				"GENERATE_INFOPLIST_FILE" = YES;
+				"INFOPLIST_KEY_CFBundleDisplayName" = "国际象棋";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.board-games";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UIUserInterfaceStyle" = Light;
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		C57128001CE614BF8549D6BB = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+			buildConfigurations = (
+				7082CC0B6FC1282FCEABD07A,
+				639A7CA24D39909E713B47F7,
+			);
+		};
+		0E8A3AD980EC179856012B7E = {
+			isa = PBXNativeTarget;
+			name = PineChess;
+			buildConfigurationList = C57128001CE614BF8549D6BB;
+			buildPhases = (
+				2EB56BE3C2D93CDAB0C52E67,
+				AF39DD055C3EF8226FBE929D,
+				87DF60DE337FB58864343E39,
+			);
+			buildRules = ();
+			dependencies = ();
+			productName = PineChess;
+			productReference = FC4A695F02A8A53A129DCB9A;
+			productType = "com.apple.product-type.application";
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					0E8A3AD980EC179856012B7E = {
+						CreatedOnToolsVersion = "16.2";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 862894B703A6DEDF96A9DD6C;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = DC76E9F0C0006E8F919E0C51;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E,
+			);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
